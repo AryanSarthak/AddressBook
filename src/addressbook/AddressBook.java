@@ -45,6 +45,14 @@ public class AddressBook {
         }
         return null;
     }
+    public boolean deleteContact(String name) {
+        Contact contact = findByName(name);
+        if (contact != null) {
+            contacts.remove(contact);
+            return true;
+        }
+        return false;
+    }
 
     public void displayAll() {
         if (contacts.isEmpty()) {
@@ -55,5 +63,34 @@ public class AddressBook {
             contact.display();
         }
     }
+
+    public void updateContact(Contact originalContact, Contact updatedContact) {
+
+        if (updatedContact.firstName != null && !updatedContact.firstName.trim().isEmpty()) {
+            originalContact.firstName = updatedContact.firstName;
+        }
+        if (updatedContact.lastName != null && !updatedContact.lastName.trim().isEmpty()) {
+            originalContact.lastName = updatedContact.lastName;
+        }
+        if (updatedContact.address != null && !updatedContact.address.trim().isEmpty()) {
+            originalContact.address = updatedContact.address;
+        }
+        if (updatedContact.city != null && !updatedContact.city.trim().isEmpty()) {
+            originalContact.city = updatedContact.city;
+        }
+        if (updatedContact.state != null && !updatedContact.state.trim().isEmpty()) {
+            originalContact.state = updatedContact.state;
+        }
+        if (updatedContact.zip != null && !updatedContact.zip.trim().isEmpty()) {
+            originalContact.zip = updatedContact.zip;
+        }
+        if (updatedContact.phone != null && !updatedContact.phone.trim().isEmpty()) {
+            originalContact.phone = updatedContact.phone;
+        }
+        if (updatedContact.email != null && !updatedContact.email.trim().isEmpty()) {
+            originalContact.email = updatedContact.email;
+        }
+    }
+
 }
 
