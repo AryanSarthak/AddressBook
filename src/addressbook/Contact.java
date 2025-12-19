@@ -26,6 +26,29 @@ public class Contact {
         return firstName + " " + lastName;
     }
 
+    public void update(String address, String city, String state,
+                       String zip, String phone, String email) {
+
+        if (address != null && !address.trim().isEmpty()) {
+            this.address = address;
+        }
+        if (city != null && !city.trim().isEmpty()) {
+            this.city = city;
+        }
+        if (state != null && !state.trim().isEmpty()) {
+            this.state = state;
+        }
+        if (zip != null && !zip.trim().isEmpty()) {
+            this.zip = zip;
+        }
+        if (phone != null && !phone.trim().isEmpty()) {
+            this.phone = phone;
+        }
+        if (email != null && !email.trim().isEmpty()) {
+            this.email = email;
+        }
+    }
+
     public void display() {
         System.out.println(getFullName() + " | " + phone + " | " + email);
     }
