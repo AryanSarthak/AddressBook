@@ -1,5 +1,6 @@
 package addressbook;
 
+import java.io.*;
 import java.util.ArrayList;
 
 public class AddressBook {
@@ -45,6 +46,7 @@ public class AddressBook {
         }
         return null;
     }
+
     public boolean deleteContact(String name) {
         Contact contact = findByName(name);
         if (contact != null) {
@@ -92,5 +94,40 @@ public class AddressBook {
         }
     }
 
-}
+    public void writeToFile(String filePath) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            for (Contact c : contacts) {
+                writer.write(
+                        c.firstName + "," +
+                                c.lastName + "," +
+                                c.address + "," +
+                                c.city + "," +
+                                c.state + "," +
+                                c.zip + "," +
+                                c.phone + "," +
+                                c.email
+                );
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
+    public void readFromFile(String filePath) {
+        contacts.clear();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split(",");
+                contacts.add(new Contact(
+                        data[0], data[1], data[2],
+                        data[3], data[4], data[5],
+                        data[6], data[7]
+                ));
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
