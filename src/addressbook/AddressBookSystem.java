@@ -5,30 +5,18 @@ import java.util.Map;
 
 public class AddressBookSystem {
 
-    private Map<String, AddressBook> addressBookMap = new HashMap<>();
+    private final Map<String, AddressBook> addressBookMap = new HashMap<>();
+    private final Map<String, String> addressBookType = new HashMap<>();
 
-    public boolean addAddressBook(String name) {
 
-        if (addressBookMap.containsKey(name)) {
-            return false;
-        }
+    public void addAddressBook(String name, String type) {
+        if (addressBookMap.containsKey(name)) return;
         addressBookMap.put(name, new AddressBook());
-        return true;
+        addressBookType.put(name, type);
     }
 
     public AddressBook getAddressBook(String name) {
         return addressBookMap.get(name);
     }
 
-    public void displayAddressBooks() {
-        if (addressBookMap.isEmpty()) {
-            System.out.println("No Address Books available");
-            return;
-        }
-
-        for (String name : addressBookMap.keySet()) {
-            System.out.println(name);
-        }
-    }
 }
-

@@ -1,6 +1,5 @@
 package addressbook;
 
-import java.util.Scanner;
 
 public class AddressBookMain {
 
@@ -8,26 +7,29 @@ public class AddressBookMain {
 
         System.out.println("Welcome to Address Book Program");
 
-        AddressBook addressBook = new AddressBook();
+        AddressBookSystem system = new AddressBookSystem();
+        system.addAddressBook("Personal", "Family");
 
-        addressBook.addContact(new Contact(
-                "Aryan", "Sarthak", "Street 1",
-                "Delhi", "Delhi", "110001",
-                "9876543210", "aryan@gmail.com"
-        ));
+        AddressBook book = system.getAddressBook("Personal");
 
-        addressBook.addContact(new Contact(
-                "Rahul", "Verma", "Street 2",
-                "Mumbai", "MH", "400001",
-                "9123456789", "rahul@gmail.com"
-        ));
+        Contact c1 = new Contact("Aryan", "Sarthak", "Gandhi Road", "Lal Kila", "Delhi", "1101", "9999999999", "a@mail.com");
+        Contact c2 = new Contact("Ravi", "Kumar", "HW Road", "NCR", "UP", "1102", "8888888888", "r@mail.com");
+        Contact c3= new Contact("Abhay","Das","CS Street","Vali","UP","1111","7777777777","a2@gmail.com");
 
-        String filePath = "addressbook.txt";
+        book.addContact(c1);
+        book.addContact(c2);
+        book.addContact(c3);
 
-        addressBook.writeToFile(filePath);
+        book.addContactToType("Aryan Sarthak", "Friend");
+        book.addContactToType("Aryan Sarthak", "Family");
 
-        addressBook.readFromFile(filePath);
-        addressBook.displayAll();
+        book.displayAll();
+
+        System.out.println(book.getPersonsByCity("NCR"));
+        System.out.println(book.countByCity("Lal Kila"));
+        System.out.println(book.countByState("UP"));
+        System.out.println(book.getSortedByNameForCity("Lal Kila"));
+        System.out.println(book.countByType("Family"));
 
     }
 }

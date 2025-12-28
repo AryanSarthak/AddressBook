@@ -1,5 +1,8 @@
 package addressbook;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Contact {
     String firstName;
     String lastName;
@@ -9,6 +12,8 @@ public class Contact {
     String zip;
     String phone;
     String email;
+
+    Set<String> types = new HashSet<>();
 
     public Contact(String firstName, String lastName, String address, String city,
                    String state, String zip, String phone, String email) {
@@ -27,12 +32,9 @@ public class Contact {
         return "Contact{" +
                 "firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", address='" + address + '\'' +
                 ", city='" + city + '\'' +
                 ", state='" + state + '\'' +
-                ", zip='" + zip + '\'' +
-                ", phone='" + phone + '\'' +
-                ", email='" + email + '\'' +
+                ", types=" + types +
                 '}';
     }
 
@@ -42,5 +44,13 @@ public class Contact {
 
     public void display() {
         System.out.println(getFullName() + " | " + phone + " | " + email);
+    }
+
+    public void addType(String type) {
+        types.add(type);
+    }
+
+    public Set<String> getTypes() {
+        return types;
     }
 }
